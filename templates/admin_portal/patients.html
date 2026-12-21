@@ -1,0 +1,325 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Patients | CuraSync{% endblock %}
+
+{% block page_title %}Patient Management{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/departments.css' %}">
+
+<link rel="stylesheet"
+      href="{% static 'css/doctors.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+
+<div class="management-heading">
+
+    <div>
+
+        <h2>Patient Management</h2>
+
+        <p>View and search registered hospital patients.</p>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="doctor-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon teal">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <div>
+
+            <p>Total Patients</p>
+
+            <h2>{{ total_patients }}</h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-user-check"></i>
+
+        </div>
+
+        <div>
+
+            <p>Active Patients</p>
+
+            <h2>{{ active_patients }}</h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PATIENT TABLE -->
+
+<section class="table-card section">
+
+    <div class="table-header">
+
+        <div>
+
+            <h2>Registered Patients</h2>
+
+            <p>Patient registration information</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <form method="GET" class="filter-bar">
+
+        <div class="search-field">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   name="q"
+                   value="{{ search }}"
+                   placeholder="Search by name, patient ID or phone..."
+                   aria-label="Search patients">
+
+        </div>
+
+        <button type="submit"
+                class="primary-button">
+
+            Search
+
+        </button>
+
+        <a href="{% url 'admin_patient_list' %}"
+           class="outline-button">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Patient Name</th>
+
+                    <th>Patient ID</th>
+<th>Phone Number</th>
+
+                    <th>Age</th>
+
+                    <th>Gender</th>
+
+                    <th>Registered Date</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for patient in patients %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+
+                                <i class="fa-solid fa-user"></i>
+
+                            </div>
+
+                            <strong>
+
+                                {{ patient.full_name }}
+
+                            </strong>
+
+                        </div>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ patient.patient_id }}
+
+                    </td>
+<td>{{ patient.user.phone|default:"Not provided" }}</td>
+
+
+                    <td>
+
+                        {{ patient.age }} Years
+
+                    </td>
+
+
+                    <td>
+
+                        {{ patient.get_gender_display }}
+
+                    </td>
+
+
+                    <td>
+
+                        {{ patient.user.created_at|date:"d M Y" }}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if patient.user.is_active %}
+
+                        <span class="department-status active">
+
+                            <span class="status-dot"></span>
+
+                            Active
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="department-status inactive">
+
+                            <span class="status-dot"></span>
+
+                            Inactive
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+
+                                <i class="fa-solid fa-users"></i>
+
+                            </div>
+
+                            <h3>No patients found</h3>
+
+                            <p>
+                                Registered patients will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- TABLE FOOTER -->
+
+    <div class="table-footer">
+
+        Showing {{ patients|length }} of
+        {{ filtered_count }} patients
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    {% if page_obj.has_other_pages %}
+
+    <div class="filter-bar">
+
+        {% if page_obj.has_previous %}
+
+        <a href="?q={{ search|urlencode }}&amp;page={{ page_obj.previous_page_number }}"
+           class="outline-button">
+
+            Previous
+
+        </a>
+
+        {% endif %}
+
+        <span>
+
+            Page {{ page_obj.number }}
+            of {{ page_obj.paginator.num_pages }}
+
+        </span>
+
+        {% if page_obj.has_next %}
+
+        <a href="?q={{ search|urlencode }}&amp;page={{ page_obj.next_page_number }}"
+           class="outline-button">
+
+            Next
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

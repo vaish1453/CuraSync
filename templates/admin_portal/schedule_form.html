@@ -1,0 +1,100 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Create Schedule | CuraSync{% endblock %}
+
+{% block page_title %}Create Doctor Schedule{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/departments.css' %}">
+<link rel="stylesheet" href="{% static 'css/doctors.css' %}">
+<link rel="stylesheet" href="{% static 'css/schedules.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'admin_schedule_list' %}" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Schedules
+</a>
+
+<div class="department-form-card doctor-form-card">
+
+    <div class="form-heading">
+
+        <div class="form-heading-icon">
+            <i class="fa-solid fa-calendar-plus"></i>
+        </div>
+
+        <div>
+            <h2>Create Doctor Schedule</h2>
+            <p>Configure working hours and consultation capacity.</p>
+        </div>
+
+    </div>
+
+    <form method="POST" class="department-form">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert error">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div class="doctor-form-grid">
+
+            {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+
+                    {% if field.field.required %}
+                    <span class="required">*</span>
+                    {% endif %}
+                </label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+                <span class="field-error">
+                    {{ error }}
+                </span>
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="form-note">
+            <i class="fa-solid fa-circle-info"></i>
+
+            Maximum tokens must not exceed the doctor's
+            consultation capacity. Overlapping active
+            schedules are not permitted.
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{% url 'admin_schedule_list' %}"
+               class="outline-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-button">
+                <i class="fa-solid fa-calendar-check"></i>
+                Create Schedule
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

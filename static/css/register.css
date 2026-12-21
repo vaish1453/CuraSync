@@ -1,0 +1,347 @@
+
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --navy: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --mint: #f0fdfa;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f8fafc;
+    color: var(--navy);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+input,
+button {
+    font: inherit;
+}
+
+
+/* HEADER */
+
+.register-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 7%;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    font-weight: 750;
+    color: var(--primary-dark);
+}
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: var(--mint);
+    color: var(--primary-dark);
+}
+
+
+/* MAIN CONTAINER */
+
+.register-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.register-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 35px 40px;
+    width: 100%;
+    max-width: 540px;
+    box-shadow: 0 10px 35px rgba(15, 23, 42, 0.05);
+}
+
+.register-icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    background: var(--mint);
+    color: var(--primary);
+    border-radius: 14px;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.step-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--primary-dark);
+}
+
+.register-card h1 {
+    font-size: 29px;
+    line-height: 1.3;
+    margin: 8px 0 10px;
+    letter-spacing: -0.6px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+
+/* VERIFIED MOBILE NUMBER */
+
+.verified-phone {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--mint);
+    border: 1px solid #ccfbf1;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.verified-phone > i {
+    color: var(--primary-dark);
+    font-size: 22px;
+}
+
+.phone-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.phone-details span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.phone-details strong {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.verified-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group > label,
+.form-group legend {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group > label span,
+.form-group legend span {
+    color: #dc2626;
+}
+
+.form-group > input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    color: var(--navy);
+    background: white;
+    font-size: 14px;
+}
+
+.form-group > input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.form-group > input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* GENDER OPTIONS */
+
+.gender-fieldset {
+    border: none;
+    min-width: 0;
+}
+
+.gender-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.gender-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.gender-option input {
+    accent-color: var(--primary-dark);
+}
+
+.gender-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--mint);
+    color: var(--primary-dark);
+}
+
+
+/* BUTTON */
+
+.register-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    background: var(--primary-dark);
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.register-button:hover {
+    background: #115e59;
+}
+
+
+/* MESSAGES */
+
+.error-message {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.patient-id-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+.patient-id-note i {
+    color: var(--primary);
+    margin-right: 4px;
+}
+
+.security-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 18px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.security-note i {
+    color: var(--primary);
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 480px) {
+
+    .register-header {
+        padding: 15px 20px;
+    }
+
+    .brand {
+        font-size: 23px;
+    }
+
+    .register-container {
+        padding: 25px 15px;
+    }
+
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .register-card h1 {
+        font-size: 25px;
+    }
+
+    .gender-options {
+        gap: 6px;
+    }
+
+    .gender-option {
+        font-size: 12px;
+    }
+
+}

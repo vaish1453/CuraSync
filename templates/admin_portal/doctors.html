@@ -1,0 +1,245 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Doctors | CuraSync{% endblock %}
+
+{% block page_title %}Doctor Management{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/departments.css' %}">
+<link rel="stylesheet" href="{% static 'css/doctors.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="management-heading">
+
+    <div>
+        <h2>Doctor Management</h2>
+        <p>View, register and manage polyclinic doctors.</p>
+    </div>
+
+    <a href="{% url 'admin_doctor_register' %}"
+       class="primary-button">
+
+        <i class="fa-solid fa-plus"></i>
+        Register Doctor
+
+    </a>
+
+</div>
+
+{% for message in messages %}
+
+<div class="alert {{ message.tags }}">
+    {{ message }}
+</div>
+
+{% endfor %}
+
+<div class="doctor-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon teal">
+            <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <div>
+            <p>Total Doctors</p>
+            <h2>{{ total_doctors }}</h2>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+            <i class="fa-solid fa-user-check"></i>
+        </div>
+
+        <div>
+            <p>Enabled Doctors</p>
+            <h2>{{ available_doctors }}</h2>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="table-card">
+
+    <form method="GET" class="filter-bar">
+
+        <div class="search-field">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   name="q"
+                   value="{{ search }}"
+                   placeholder="Search doctors or departments...">
+
+        </div>
+
+        <button type="submit" class="primary-button">
+            Search
+        </button>
+
+        {% if search %}
+
+        <a href="{% url 'admin_doctor_list' %}"
+           class="outline-button">
+            Clear
+        </a>
+
+        {% endif %}
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Username</th>
+                    <th>Department</th>
+                    <th>Specialization</th>
+                    <th>Experience</th>
+                    <th>Fee</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for doctor in doctors %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Dr. {{ doctor.user.get_full_name }}
+                                </strong>
+
+                                <small>
+                                    {{ doctor.qualification }}
+                                </small>
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ doctor.user.username }}</td>
+
+                    <td>
+                        {{ doctor.department.name|default:"Unassigned" }}
+                    </td>
+
+                    <td>{{ doctor.specialization }}</td>
+
+                    <td>{{ doctor.experience_years }} Years</td>
+
+                    <td>₹{{ doctor.consultation_fee }}</td>
+
+                    <td>
+                        {{ doctor.consultation_duration_minutes }} Min
+                    </td>
+
+                    <td>
+
+                        {% if doctor.is_available and doctor.user.is_active and doctor.department.is_active %}
+
+                        <span class="department-status active">
+                            <span class="status-dot"></span>
+                            Enabled
+                        </span>
+
+                        {% else %}
+
+                        <span class="department-status inactive">
+                            <span class="status-dot"></span>
+                            Disabled
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- EDIT BUTTON -->
+
+                    <td>
+
+                        <a href="{% url 'admin_doctor_edit' doctor.id %}"
+                           class="outline-button">
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+
+                            Edit
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="9">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+
+                            <h3>No doctors found</h3>
+
+                            <p>
+                                Register doctors to start
+                                managing consultations.
+                            </p>
+
+                            <a href="{% url 'admin_doctor_register' %}"
+                               class="primary-button">
+                                Register Doctor
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="table-footer">
+
+        Showing {{ doctors|length }} doctor(s)
+
+    </div>
+
+</div>
+
+{% endblock %}

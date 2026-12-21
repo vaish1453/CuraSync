@@ -1,0 +1,489 @@
+
+/* ==========================================
+   GLOBAL VARIABLES
+========================================== */
+
+:root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --navy: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --mint: #f0fdfa;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--navy);
+    background: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 45% 55%;
+}
+
+
+/* ==========================================
+   LEFT BANNER
+========================================== */
+
+.auth-banner {
+    background: linear-gradient(
+        145deg,
+        #115e59,
+        #0d9488
+    );
+
+    color: white;
+    padding: 45px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.banner-content {
+    padding: 60px 0;
+}
+
+.banner-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.banner-content h1 {
+    font-size: clamp(38px, 4vw, 62px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.banner-content > p {
+    font-size: 18px;
+    color: #ccfbf1;
+    max-width: 400px;
+}
+
+.benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.benefit {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 15px;
+}
+
+.benefit i {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.banner-footer {
+    font-size: 13px;
+    color: #ccfbf1;
+}
+
+
+/* ==========================================
+   RIGHT LOGIN SECTION
+========================================== */
+
+.auth-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 40px 60px;
+}
+
+.back-link {
+    position: absolute;
+    top: 40px;
+    left: 45px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+}
+
+.auth-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 16px;
+    background: var(--mint);
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.auth-card h2 {
+    font-size: 32px;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 32px;
+}
+
+
+/* ==========================================
+   MOBILE NUMBER FORM
+========================================== */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.phone-input {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.phone-input:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+.country-code {
+    padding: 15px;
+    background: #f8fafc;
+    border-right: 1px solid var(--border);
+    font-weight: 600;
+}
+
+.phone-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: none;
+    outline: none;
+    color: var(--navy);
+    background: transparent;
+}
+
+.phone-input input::placeholder {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   AUTHENTICATION BUTTONS
+========================================== */
+
+.auth-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    padding: 15px;
+    background: var(--primary-dark);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-button:hover {
+    background: #115e59;
+}
+
+.auth-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   MESSAGES
+========================================== */
+
+.error-message {
+    color: #dc2626;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.success-message {
+    color: #15803d;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.error-message:empty,
+.success-message:empty {
+    display: none;
+}
+
+.register-note {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.security-note {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.security-note i {
+    color: var(--primary);
+}
+
+
+/* ==========================================
+   OTP VERIFICATION SECTION
+========================================== */
+
+.change-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.change-phone:hover {
+    text-decoration: underline;
+}
+
+.change-phone:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.otp-inputs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.otp-inputs input {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    color: var(--navy);
+    text-align: center;
+    font-size: 25px;
+    font-weight: 600;
+    outline: none;
+    transition: 0.2s;
+}
+
+.otp-inputs input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+
+/* ==========================================
+   RESEND OTP
+========================================== */
+
+.resend-section {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.resend-button {
+    border: none;
+    background: transparent;
+    color: var(--primary-dark);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.resend-button:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.resend-button:disabled {
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+#resendTimer {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN - TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-banner {
+        padding: 25px 30px;
+    }
+
+    .banner-content {
+        padding: 35px 0 15px;
+    }
+
+    .banner-content h1 {
+        font-size: 38px;
+    }
+
+    .benefits,
+    .banner-footer,
+    .banner-label {
+        display: none;
+    }
+
+    .auth-main {
+        padding: 85px 30px 50px;
+    }
+
+    .back-link {
+        top: 25px;
+        left: 30px;
+    }
+
+}
+
+
+/* ==========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+
+    .auth-card h2 {
+        font-size: 26px;
+    }
+
+    .auth-main {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .banner-content h1 {
+        font-size: 32px;
+    }
+
+    .banner-content > p {
+        font-size: 15px;
+    }
+
+    .otp-inputs {
+        gap: 6px;
+    }
+
+    .otp-inputs input {
+        height: 48px;
+        font-size: 21px;
+    }
+
+}

@@ -1,0 +1,280 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Doctor Schedules | CuraSync{% endblock %}
+
+{% block page_title %}Doctor Schedules{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/departments.css' %}">
+<link rel="stylesheet" href="{% static 'css/doctors.css' %}">
+<link rel="stylesheet" href="{% static 'css/schedules.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="management-heading">
+
+    <div>
+        <h2>Doctor Schedule Management</h2>
+        <p>Manage working hours and consultation capacity.</p>
+    </div>
+
+    <a href="{% url 'admin_schedule_create' %}"
+       class="primary-button">
+
+        <i class="fa-solid fa-plus"></i>
+        Create Schedule
+
+    </a>
+
+</div>
+
+{% for message in messages %}
+<div class="alert {{ message.tags }}">
+    {{ message }}
+</div>
+{% endfor %}
+
+<div class="schedule-stats">
+
+    <div class="stat-card">
+
+        <div class="stat-icon teal">
+            <i class="fa-solid fa-calendar-days"></i>
+        </div>
+
+        <div>
+            <p>Total Schedules</p>
+            <h2>{{ total_schedules }}</h2>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon green">
+            <i class="fa-solid fa-calendar-check"></i>
+        </div>
+
+        <div>
+            <p>Active Schedules</p>
+            <h2>{{ active_schedules }}</h2>
+        </div>
+
+    </div>
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+            <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <div>
+            <p>Scheduled Doctors</p>
+            <h2>{{ scheduled_doctors }}</h2>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="table-card">
+
+    <form method="GET" class="filter-bar">
+
+        <div class="search-field">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   name="q"
+                   value="{{ search }}"
+                   placeholder="Search doctor or department...">
+
+        </div>
+
+        <select name="day" class="filter-select">
+
+            <option value="">All Days</option>
+
+            {% for value, name in weekdays %}
+
+            <option value="{{ value }}"
+                {% if selected_day == value|stringformat:"s" %}
+                    selected
+                {% endif %}>
+
+                {{ name }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit" class="primary-button">
+            Search
+        </button>
+
+        <a href="{% url 'admin_schedule_list' %}"
+           class="outline-button">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Department</th>
+                    <th>Working Day</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Max Tokens</th>
+                    <th>Mode</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for schedule in schedules %}
+
+                <tr>
+
+                    <td>
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+
+                            <div>
+                                <strong>
+                                    Dr. {{ schedule.doctor.user.get_full_name }}
+                                </strong>
+
+                                <small>
+                                    {{ schedule.doctor.specialization }}
+                                </small>
+                            </div>
+
+                        </div>
+                    </td>
+
+                    <td>
+                        {{ schedule.doctor.department.name|default:"Unassigned" }}
+                    </td>
+
+                    <td>
+                        {{ schedule.get_weekday_display }}
+                    </td>
+
+                    <td>
+                        {{ schedule.start_time|time:"h:i A" }}
+                    </td>
+
+                    <td>
+                        {{ schedule.end_time|time:"h:i A" }}
+                    </td>
+
+                    <td>
+                        <span class="token-count">
+                            {{ schedule.max_tokens }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="mode-label">
+                            {{ schedule.get_consultation_mode_display }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        {% if schedule.is_active %}
+
+                        <span class="department-status active">
+                            <span class="status-dot"></span>
+                            Active
+                        </span>
+
+                        {% else %}
+
+                        <span class="department-status inactive">
+                            <span class="status-dot"></span>
+                            Inactive
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- EDIT SCHEDULE ACTION -->
+
+                    <td>
+
+                        <a href="{% url 'admin_schedule_edit' schedule.id %}"
+                           class="outline-button"
+                           title="Edit doctor schedule">
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            Edit
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="9">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+                                <i class="fa-solid fa-calendar-days"></i>
+                            </div>
+
+                            <h3>No schedules found</h3>
+
+                            <p>
+                                Create doctor schedules to enable
+                                appointment slot generation.
+                            </p>
+
+                            <a href="{% url 'admin_schedule_create' %}"
+                               class="primary-button">
+                                Create Schedule
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="table-footer">
+        Showing {{ schedules|length }} schedule(s)
+    </div>
+
+</div>
+
+{% endblock %}

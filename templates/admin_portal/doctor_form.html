@@ -1,0 +1,96 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Register Doctor | CuraSync{% endblock %}
+
+{% block page_title %}Register Doctor{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/departments.css' %}">
+<link rel="stylesheet" href="{% static 'css/doctors.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<a href="{% url 'admin_doctor_list' %}" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back to Doctors
+</a>
+
+<div class="department-form-card doctor-form-card">
+
+    <div class="form-heading">
+        <div class="form-heading-icon">
+            <i class="fa-solid fa-user-doctor"></i>
+        </div>
+
+        <div>
+            <h2>Register New Doctor</h2>
+            <p>Add a doctor to the polyclinic.</p>
+        </div>
+    </div>
+
+    <form method="POST" class="department-form">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="doctor-form-grid">
+
+            {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+
+                    {% if field.field.required %}
+                    <span class="required">*</span>
+                    {% endif %}
+                </label>
+
+                {{ field }}
+
+                {% for error in field.errors %}
+                <span class="field-error">
+                    {{ error }}
+                </span>
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="form-note">
+            <i class="fa-solid fa-circle-info"></i>
+
+            Username and initial password will be
+            generated automatically after registration.
+        </div>
+
+        <div class="form-actions">
+
+            <a href="{% url 'admin_doctor_list' %}"
+               class="outline-button">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-button">
+                <i class="fa-solid fa-user-plus"></i>
+                Register Doctor
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

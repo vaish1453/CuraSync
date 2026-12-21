@@ -1,0 +1,362 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CuraSync | Smart Healthcare</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="/" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                Cura<span>Sync</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About Us</a></li>
+            </ul>
+
+            <button class="btn btn-primary"
+                    data-login>
+                Login
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="hero-label">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        The Future of Smart Healthcare
+                    </div>
+
+                    <h1>
+                        Better Care.<br>
+                        <span>Less Waiting.</span>
+                    </h1>
+
+                    <p>
+                        Experience a smarter way to access healthcare.
+                        Book appointments, track your queue in real time,
+                        and consult doctors without unnecessary waiting.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" data-login>
+                            Book Appointment
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                        <a href="#how-it-works"
+                           class="btn btn-outline">
+                            <i class="fa-solid fa-circle-play"></i>
+                            How It Works
+                        </a>
+                    </div>
+
+                    <div class="hero-benefits">
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Easy Booking
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Real-Time Updates
+                        </span>
+
+                        <span>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Hybrid Care
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Sample Queue Preview -->
+                <div class="hero-visual">
+
+                    <div class="queue-card">
+
+                        <div class="queue-header">
+                            <div class="queue-icon">
+                                <i class="fa-solid fa-hospital"></i>
+                            </div>
+
+                            <div>
+                                <h3>Live Queue Status</h3>
+                                <p>Illustrative preview</p>
+                            </div>
+
+                            <span class="live-badge">
+                                <span></span> Demo
+                            </span>
+                        </div>
+
+                        <div class="department-info">
+                            <i class="fa-solid fa-stethoscope"></i>
+                            General Medicine
+                        </div>
+
+                        <div class="token-grid">
+                            <div class="token-box">
+                                <p>Current Token</p>
+                                <h2>024</h2>
+                            </div>
+
+                            <div class="token-box active-token">
+                                <p>Your Token</p>
+                                <h2>028</h2>
+                            </div>
+                        </div>
+
+                        <div class="queue-progress">
+                            <div class="progress-label">
+                                <span>Queue Progress</span>
+                                <strong>86%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="waiting-info">
+                            <i class="fa-regular fa-clock"></i>
+
+                            <div>
+                                <p>Estimated Waiting Time</p>
+                                <h3>20 Minutes</h3>
+                            </div>
+                        </div>
+
+                        <div class="queue-message">
+                            <i class="fa-regular fa-bell"></i>
+                            Get notified when your turn is approaching.
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Features Section -->
+        <section class="section features" id="features">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">OUR FEATURES</span>
+                    <h2>Healthcare Made Simpler</h2>
+                    <p>
+                        Everything you need for a seamless
+                        healthcare experience.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <h3>Online Appointments</h3>
+                        <p>
+                            Book appointments with doctors across
+                            multiple departments from anywhere.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-list-ol"></i>
+                        </div>
+                        <h3>Live Queue Tracking</h3>
+                        <p>
+                            Monitor your token status and estimated
+                            waiting time in real time.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <h3>Intelligent Scheduling</h3>
+                        <p>
+                            Coordinate multiple department appointments
+                            to reduce unnecessary hospital waiting.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3>Virtual Consultations</h3>
+                        <p>
+                            Connect with doctors through online
+                            video consultations.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <h3>QR Check-In</h3>
+                        <p>
+                            Check in at the hospital using your
+                            digital appointment token.
+                        </p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-file-medical"></i>
+                        </div>
+                        <h3>Medical Records</h3>
+                        <p>
+                            Manage medical reports and consultation
+                            history in one place.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- How It Works -->
+        <section class="section process" id="how-it-works">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">SIMPLE PROCESS</span>
+                    <h2>Your Healthcare Journey</h2>
+                    <p>Access healthcare in four simple steps.</p>
+                </div>
+
+                <div class="process-grid">
+
+                    <div class="process-step">
+                        <div class="step-number">01</div>
+                        <h3>Register</h3>
+                        <p>Sign in using your mobile number.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">02</div>
+                        <h3>Book Appointment</h3>
+                        <p>Select your department and consultation mode.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">03</div>
+                        <h3>Track Your Queue</h3>
+                        <p>Receive live updates about your appointment.</p>
+                    </div>
+
+                    <div class="process-step">
+                        <div class="step-number">04</div>
+                        <h3>Consult Doctor</h3>
+                        <p>Visit the hospital or attend a video consultation.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+
+                <div class="about-visual">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h2>CuraSync</h2>
+                    <p>Connecting Care. Saving Time.</p>
+                </div>
+
+                <div class="about-content">
+                    <span class="section-label">ABOUT CURASYNC</span>
+
+                    <h2>Making Healthcare More Accessible</h2>
+
+                    <p>
+                        CuraSync is a smart multi-specialty polyclinic
+                        platform designed to reduce hospital waiting
+                        times and improve the patient experience.
+                    </p>
+
+                    <p>
+                        By combining intelligent appointment scheduling,
+                        live queue tracking and hybrid consultations,
+                        CuraSync connects patients, doctors and hospital
+                        administrators through a unified platform.
+                    </p>
+
+                    <button class="btn btn-primary" data-login>
+                        Get Started
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <div>
+                <a href="/" class="logo footer-logo">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    CuraSync
+                </a>
+
+                <p>Smart Multi-Specialty Polyclinic Platform</p>
+            </div>
+
+            <p>&copy; {% now "Y" %} CuraSync. All rights reserved.</p>
+
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+</html>

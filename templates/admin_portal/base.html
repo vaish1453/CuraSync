@@ -1,0 +1,314 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Admin Dashboard{% endblock %}
+        | CuraSync
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/admin_dashboard.css' %}?v=1">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-brand">
+
+        <div class="brand">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <span>CuraSync</span>
+
+        </div>
+
+        <p>ADMIN PORTAL</p>
+
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <!-- DASHBOARD -->
+
+        <a href="{% url 'admin_dashboard' %}"
+           class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+
+            <i class="fa-solid fa-table-columns"></i>
+            <span>Dashboard</span>
+
+        </a>
+
+        <!-- DEPARTMENTS -->
+
+        <a href="{% url 'admin_department_list' %}"
+           class="nav-item {% if active_page == 'departments' %}active{% endif %}">
+
+            <i class="fa-solid fa-hospital"></i>
+            <span>Departments</span>
+
+        </a>
+
+        <!-- DOCTORS -->
+
+        <a href="{% url 'admin_doctor_list' %}"
+           class="nav-item {% if active_page == 'doctors' %}active{% endif %}">
+
+            <i class="fa-solid fa-user-doctor"></i>
+            <span>Doctors</span>
+
+        </a>
+
+        <!-- DOCTOR SCHEDULES -->
+
+        <a href="{% url 'admin_schedule_list' %}"
+           class="nav-item {% if active_page == 'schedules' %}active{% endif %}">
+
+            <i class="fa-solid fa-calendar-days"></i>
+            <span>Doctor Schedules</span>
+
+        </a>
+
+        <!-- PATIENTS -->
+
+        <a href="{% url 'admin_patient_list' %}"
+   class="nav-item {% if active_page == 'patients' %}active{% endif %}">
+
+    <i class="fa-solid fa-users"></i>
+
+    Patients
+
+</a>
+
+        <!-- APPOINTMENTS -->
+
+        <a href="{% url 'admin_appointment_list' %}"
+   class="nav-item {% if active_page == 'appointments' %}active{% endif %}">
+
+    <i class="fa-regular fa-calendar-check"></i>
+
+    Appointments
+
+</a>
+
+        <!-- LIVE QUEUES -->
+
+        <button type="button"
+                class="nav-item"
+                data-feature="Live Queues">
+
+            <i class="fa-solid fa-wave-square"></i>
+            <span>Live Queues</span>
+
+        </button>
+
+        <!-- MANAGEMENT -->
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <button type="button"
+                class="nav-item"
+                data-feature="Reports and Analytics">
+
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Reports &amp; Analytics</span>
+
+        </button>
+
+        <button type="button"
+                class="nav-item"
+                data-feature="Notifications">
+
+            <i class="fa-regular fa-bell"></i>
+            <span>Notifications</span>
+
+        </button>
+
+        <!-- ACCOUNT -->
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <button type="button"
+                class="nav-item"
+                data-feature="Settings">
+
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+
+        </button>
+
+        <!-- LOGOUT -->
+
+        <form method="post"
+              action="{% url 'admin_logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="nav-item logout">
+
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+
+            </button>
+
+        </form>
+
+    </nav>
+
+    <div class="sidebar-footer">
+
+        CuraSync Administration
+
+    </div>
+
+</aside>
+
+
+<!-- MOBILE OVERLAY -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     hidden>
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main-layout">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="topbar-left">
+
+            <button type="button"
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div>
+
+                <h1>
+                    {% block page_title %}
+                        Dashboard
+                    {% endblock %}
+                </h1>
+
+                <p>
+                    {% now "l, d F Y" %}
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="topbar-right">
+
+            <button type="button"
+                    class="notification-button"
+                    data-feature="Notifications"
+                    aria-label="Notifications">
+
+                <i class="fa-regular fa-bell"></i>
+
+            </button>
+
+            <div class="admin-profile">
+
+                <div class="avatar">
+                    {{ initials|default:"AD" }}
+                </div>
+
+                <div class="profile-info">
+
+                    <strong>
+                        {{ admin_name|default:request.user.username }}
+                    </strong>
+
+                    <span>Administrator</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+
+    <main class="page-content">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+
+<!-- TEMPORARY FEATURE DIALOG -->
+
+<dialog id="featureDialog"
+        class="feature-dialog">
+
+    <div class="dialog-icon">
+
+        <i class="fa-solid fa-gears"></i>
+
+    </div>
+
+    <h2 id="featureTitle"></h2>
+
+    <p>
+        This module will be available in the
+        upcoming development steps.
+    </p>
+
+    <button type="button"
+            id="closeDialog"
+            class="primary-button">
+
+        Close
+
+    </button>
+
+</dialog>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{% static 'js/admin_dashboard.js' %}?v=1"></script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+
+</html>

@@ -1,0 +1,515 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Appointments | CuraSync{% endblock %}
+
+{% block page_title %}Appointment Management{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/departments.css' %}">
+
+<link rel="stylesheet"
+      href="{% static 'css/doctors.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+
+<div class="management-heading">
+
+    <div>
+
+        <h2>Appointment Management</h2>
+
+        <p>
+            View and monitor patient bookings and digital tokens.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="department-stats">
+
+    <article class="stat-card">
+
+        <div class="stat-icon teal">
+
+            <i class="fa-solid fa-calendar-check"></i>
+
+        </div>
+
+        <h2>{{ total_appointments }}</h2>
+
+        <p>Total Appointments</p>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-calendar-day"></i>
+
+        </div>
+
+        <h2>{{ today_appointments }}</h2>
+
+        <p>Today's Appointments</p>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+        <h2>{{ completed_appointments }}</h2>
+
+        <p>Completed Appointments</p>
+
+    </article>
+
+</div>
+
+
+<!-- APPOINTMENT TABLE -->
+
+<section class="table-card section">
+
+    <div class="table-header">
+
+        <div>
+
+            <h2>All Appointments</h2>
+
+            <p>Patient appointments and token details</p>
+
+        </div>
+
+    </div>
+
+
+    {% if filter_error %}
+
+    <div class="alert error">
+
+        {{ filter_error }}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- SEARCH AND FILTERS -->
+
+    <form method="GET" class="filter-bar">
+
+        <div class="search-field">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text"
+                   name="q"
+                   value="{{ search }}"
+                   placeholder="Search patient, doctor or token..."
+                   aria-label="Search appointments">
+
+        </div>
+
+
+        <!-- DATE FILTER -->
+
+        <input type="date"
+               name="date"
+               value="{{ selected_date }}"
+               class="filter-select"
+               aria-label="Consultation date">
+
+
+        <!-- CONSULTATION MODE FILTER -->
+
+        <select name="mode"
+                class="filter-select"
+                aria-label="Consultation mode">
+
+            <option value="all"
+                {% if selected_mode == "all" %}selected{% endif %}>
+
+                All Modes
+
+            </option>
+
+            {% for value, label in mode_choices %}
+
+            <option value="{{ value }}"
+                {% if selected_mode == value %}selected{% endif %}>
+
+                {{ label }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+
+        <!-- STATUS FILTER -->
+
+        <select name="status"
+                class="filter-select"
+                aria-label="Appointment status">
+
+            <option value="all"
+                {% if selected_status == "all" %}selected{% endif %}>
+
+                All Status
+
+            </option>
+
+            {% for value, label in status_choices %}
+
+            <option value="{{ value }}"
+                {% if selected_status == value %}selected{% endif %}>
+
+                {{ label }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit"
+                class="primary-button">
+
+            Search
+
+        </button>
+
+        <a href="{% url 'admin_appointment_list' %}"
+           class="outline-button">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    <!-- TABLE CONTENT -->
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Patient</th>
+
+                    <th>Doctor</th>
+
+                    <th>Department</th>
+
+                    <th>Digital Token</th>
+
+                    <th>Date</th>
+
+                    <th>Estimated Consultation</th>
+
+                    <th>Mode</th>
+
+                    <th>Booking Status</th>
+
+                    <th>Token Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for appointment in appointments %}
+
+                <tr>
+
+                    <!-- PATIENT -->
+
+                    <td>
+
+                        <div class="doctor-info">
+
+                            <div class="doctor-avatar">
+
+                                <i class="fa-solid fa-user"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+
+                                    {{ appointment.patient.full_name }}
+
+                                </strong>
+
+                                <small>
+
+                                    {{ appointment.patient.patient_id }}
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- DOCTOR -->
+
+                    <td>
+
+                        Dr. {{ appointment.doctor.user.get_full_name|default:appointment.doctor.user.username }}
+
+                    </td>
+
+
+                    <!-- DEPARTMENT -->
+
+                    <td>
+
+                        {{ appointment.department.name }}
+
+                    </td>
+
+
+                    <!-- TOKEN -->
+
+                    <td>
+
+                        {% if appointment.token %}
+
+                        <span class="doctor-count">
+
+                            {{ appointment.token.display_code }}
+
+                        </span>
+
+                        {% else %}
+
+                            Not generated
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- CONSULTATION DATE -->
+
+                    <td>
+
+                        {{ appointment.scheduled_date|date:"d M Y" }}
+
+                    </td>
+
+
+                    <!-- INITIAL ESTIMATE -->
+
+                    <td>
+
+                        {% if appointment.estimated_start_at %}
+
+                            {{ appointment.estimated_start_at|date:"h:i A" }}
+
+                        {% elif appointment.scheduled_time %}
+
+                            {{ appointment.scheduled_time|time:"h:i A" }}
+
+                        {% else %}
+
+                            Not available
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- CONSULTATION MODE -->
+
+                    <td>
+
+                        {{ appointment.get_consult_type_display }}
+
+                    </td>
+
+
+                    <!-- APPOINTMENT STATUS -->
+
+                    <td>
+
+                        {% if appointment.status == "cancelled" or appointment.status == "no_show" %}
+
+                        <span class="department-status inactive">
+
+                            <span class="status-dot"></span>
+
+                            {{ appointment.get_status_display }}
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="department-status active">
+
+                            <span class="status-dot"></span>
+
+                            {{ appointment.get_status_display }}
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- TOKEN STATUS -->
+
+                    <td>
+
+                        {% if appointment.token %}
+
+                            {% if appointment.token.is_active %}
+
+                            <span class="department-status active">
+
+                                <span class="status-dot"></span>
+
+                                Active
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="department-status inactive">
+
+                                <span class="status-dot"></span>
+
+                                Inactive
+
+                            </span>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            Not generated
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="9">
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+
+                                <i class="fa-solid fa-calendar-check"></i>
+
+                            </div>
+
+                            <h3>No appointments found</h3>
+
+                            <p>
+                                Patient bookings will appear here.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- TABLE FOOTER -->
+
+    <div class="table-footer">
+
+        Showing {{ appointments|length }}
+        of {{ filtered_count }} appointments
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    {% if page_obj.has_other_pages %}
+
+    <div class="filter-bar">
+
+        {% if page_obj.has_previous %}
+
+        <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}"
+           class="outline-button">
+
+            Previous
+
+        </a>
+
+        {% endif %}
+
+        <span>
+
+            Page {{ page_obj.number }}
+            of {{ page_obj.paginator.num_pages }}
+
+        </span>
+
+        {% if page_obj.has_next %}
+
+        <a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}"
+           class="outline-button">
+
+            Next
+
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

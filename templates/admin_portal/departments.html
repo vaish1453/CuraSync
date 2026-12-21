@@ -1,0 +1,411 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}Departments{% endblock %}
+
+{% block page_title %}Departments{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/departments.css' %}?v=1">
+{% endblock %}
+
+
+{% block content %}
+
+<!-- PAGE HEADING -->
+
+<div class="management-heading">
+
+    <div>
+
+        <h2>Department Management</h2>
+
+        <p>
+            Manage hospital departments and healthcare services.
+        </p>
+
+    </div>
+
+    <a href="{% url 'admin_department_add' %}"
+       class="primary-button">
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Department
+
+    </a>
+
+</div>
+
+
+<!-- SUCCESS AND ERROR MESSAGES -->
+
+{% for message in messages %}
+
+<div class="alert {{ message.tags }}"
+     role="status">
+
+    <i class="fa-solid fa-circle-info"></i>
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+
+<!-- STATISTICS -->
+
+<div class="department-stats">
+
+    <article class="stat-card">
+
+        <div class="stat-icon teal">
+
+            <i class="fa-solid fa-hospital"></i>
+
+        </div>
+
+        <h2>{{ total_departments }}</h2>
+
+        <p>Total Departments</p>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon green">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+        </div>
+
+        <h2>{{ active_departments }}</h2>
+
+        <p>Active Departments</p>
+
+    </article>
+
+
+    <article class="stat-card">
+
+        <div class="stat-icon gray">
+
+            <i class="fa-solid fa-circle-minus"></i>
+
+        </div>
+
+        <h2>{{ inactive_departments }}</h2>
+
+        <p>Inactive Departments</p>
+
+    </article>
+
+</div>
+
+
+<!-- DEPARTMENT TABLE -->
+
+<section class="table-card section">
+
+    <div class="table-header">
+
+        <div>
+
+            <h2>All Departments</h2>
+
+            <p>View and manage hospital departments</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <form method="get" class="filter-bar">
+
+        <div class="search-field">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                name="q"
+                value="{{ search }}"
+                placeholder="Search department, floor or room..."
+                aria-label="Search departments"
+            >
+
+        </div>
+
+        <select name="status"
+                class="filter-select"
+                aria-label="Department status">
+
+            <option value="all"
+                {% if selected_status == "all" %}selected{% endif %}>
+                All Status
+            </option>
+
+            <option value="active"
+                {% if selected_status == "active" %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="inactive"
+                {% if selected_status == "inactive" %}selected{% endif %}>
+                Inactive
+            </option>
+
+        </select>
+
+        <button type="submit"
+                class="primary-button">
+
+            Search
+
+        </button>
+
+        <a href="{% url 'admin_department_list' %}"
+           class="outline-button">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    {% if departments %}
+
+    <div class="table-responsive">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Department</th>
+                    <th>Floor Location</th>
+                    <th>Room Number</th>
+                    <th>Doctors</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for department in departments %}
+
+                <tr>
+
+                    <td>
+
+                        <div class="department-info">
+
+                            <div class="department-icon">
+
+                                <i class="fa-solid fa-hospital"></i>
+
+                            </div>
+
+                            <div>
+
+                                <strong>
+                                    {{ department.name }}
+                                </strong>
+
+                                <small>
+                                    {{ department.description|default:"No description"|truncatechars:55 }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- FLOOR LOCATION -->
+
+                    <td>
+
+                        {{ department.floor_location|default:"Not specified" }}
+
+                    </td>
+
+
+                    <!-- ROOM NUMBER -->
+
+                    <td>
+
+                        {% if department.room_number %}
+
+                        <strong>
+
+                            {{ department.room_number }}
+
+                        </strong>
+
+                        {% else %}
+
+                            Not assigned
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- DOCTOR COUNT -->
+
+                    <td>
+
+                        <span class="doctor-count">
+
+                            <i class="fa-solid fa-user-doctor"></i>
+
+                            {{ department.doctor_count }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- DEPARTMENT STATUS -->
+
+                    <td>
+
+                        {% if department.is_active %}
+
+                        <span class="department-status active">
+
+                            <span class="status-dot"></span>
+
+                            Active
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="department-status inactive">
+
+                            <span class="status-dot"></span>
+
+                            Inactive
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- ACTIONS -->
+
+                    <td>
+
+                        <div class="table-actions">
+
+                            <a href="{% url 'admin_department_edit' department.id %}"
+                               class="icon-button edit-button"
+                               title="Edit department"
+                               aria-label="Edit {{ department.name }}">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </a>
+
+
+                            <form method="post"
+                                  action="{% url 'admin_department_toggle' department.id %}">
+
+                                {% csrf_token %}
+
+                                {% if department.is_active %}
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="deactivate">
+
+                                <button type="submit"
+                                        class="icon-button deactivate-button"
+                                        title="Deactivate department"
+                                        aria-label="Deactivate {{ department.name }}"
+                                        onclick="return confirm('Deactivate this department?');">
+
+                                    <i class="fa-solid fa-power-off"></i>
+
+                                </button>
+
+                                {% else %}
+
+                                <input type="hidden"
+                                       name="action"
+                                       value="activate">
+
+                                <button type="submit"
+                                        class="icon-button activate-button"
+                                        title="Activate department"
+                                        aria-label="Activate {{ department.name }}"
+                                        onclick="return confirm('Activate this department?');">
+
+                                    <i class="fa-solid fa-power-off"></i>
+
+                                </button>
+
+                                {% endif %}
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+
+            <i class="fa-solid fa-hospital"></i>
+
+        </div>
+
+        <h3>No departments found</h3>
+
+        <p>
+            Try changing your search or add a new department.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="table-footer">
+
+        Showing {{ filtered_count }} of
+        {{ total_departments }} departments
+
+    </div>
+
+</section>
+
+{% endblock %}

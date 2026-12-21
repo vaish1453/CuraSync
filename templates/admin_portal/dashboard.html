@@ -1,0 +1,567 @@
+
+{% extends "admin_portal/base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+
+<!-- ======================================
+     WELCOME BANNER
+======================================= -->
+
+<section class="welcome-banner">
+
+    <div>
+
+        <span class="eyebrow">
+            HOSPITAL MANAGEMENT PORTAL
+        </span>
+
+        <h2>Welcome, {{ admin_name }}!</h2>
+
+        <p>
+            Manage hospital operations, coordinate healthcare
+            services and monitor patient care from one place.
+        </p>
+
+        <span class="portal-tag">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Administration Portal
+
+        </span>
+
+    </div>
+
+    <i class="fa-solid fa-hospital welcome-icon"
+       aria-hidden="true"></i>
+
+</section>
+
+
+<!-- ======================================
+     MAIN STATISTICS
+======================================= -->
+
+<section class="stats-grid">
+
+
+    <!-- TOTAL DEPARTMENTS -->
+
+    <article class="stat-card">
+
+        <div class="stat-icon teal">
+
+            <i class="fa-solid fa-hospital"></i>
+
+        </div>
+
+        <h2>{{ department_count }}</h2>
+
+        <p>Total Departments</p>
+
+        <span class="stat-detail">
+
+            {{ active_department_count }} active departments
+
+        </span>
+
+    </article>
+
+
+    <!-- TOTAL DOCTORS -->
+
+    <article class="stat-card">
+
+        <div class="stat-icon blue">
+
+            <i class="fa-solid fa-user-doctor"></i>
+
+        </div>
+
+        <h2>{{ doctor_count }}</h2>
+
+        <p>Total Doctors</p>
+
+        <span class="stat-detail">
+
+            {{ available_doctor_count }} enabled for booking
+
+        </span>
+
+    </article>
+
+
+    <!-- REGISTERED PATIENTS -->
+
+    <article class="stat-card">
+
+        <div class="stat-icon purple">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <h2>{{ patient_count }}</h2>
+
+        <p>Registered Patients</p>
+
+        <span class="stat-detail">
+
+            Total patient registrations
+
+        </span>
+
+    </article>
+
+
+    <!-- TOTAL APPOINTMENTS -->
+
+    <article class="stat-card">
+
+        <div class="stat-icon orange">
+
+            <i class="fa-regular fa-calendar-check"></i>
+
+        </div>
+
+        <h2>{{ appointment_count }}</h2>
+
+        <p>Total Appointments</p>
+
+        <span class="stat-detail">
+
+            All appointment records
+
+        </span>
+
+    </article>
+
+</section>
+
+
+<!-- ======================================
+     HOSPITAL OVERVIEW
+======================================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <h2>Hospital Overview</h2>
+
+        <p>Daily activity and operational statistics</p>
+
+    </div>
+
+    <div class="overview-grid">
+
+
+        <!-- TODAY'S APPOINTMENTS -->
+
+        <article class="overview-card">
+
+            <div class="overview-icon teal">
+
+                <i class="fa-regular fa-calendar"></i>
+
+            </div>
+
+            <div>
+
+                <p>Today's Appointments</p>
+
+                <h3>{{ today_appointments }}</h3>
+
+            </div>
+
+        </article>
+
+
+        <!-- ACTIVE TOKENS -->
+
+        <article class="overview-card">
+
+            <div class="overview-icon blue">
+
+                <i class="fa-solid fa-ticket"></i>
+
+            </div>
+
+            <div>
+
+                <p>Today's Active Tokens</p>
+
+                <h3>{{ active_tokens }}</h3>
+
+            </div>
+
+        </article>
+
+
+        <!-- COMPLETED CONSULTATIONS -->
+
+        <article class="overview-card">
+
+            <div class="overview-icon purple">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <div>
+
+                <p>Completed Today</p>
+
+                <h3>{{ completed_today }}</h3>
+
+            </div>
+
+        </article>
+
+
+        <!-- ACTIVE SCHEDULES -->
+
+        <article class="overview-card">
+
+            <div class="overview-icon orange">
+
+                <i class="fa-regular fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <p>Active Schedules</p>
+
+                <h3>{{ schedule_count }}</h3>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     QUICK ACTIONS
+======================================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <h2>Quick Actions</h2>
+
+        <p>Manage essential hospital operations</p>
+
+    </div>
+
+    <div class="actions-grid">
+
+
+        <!-- ADD DEPARTMENT - FUNCTIONAL -->
+
+        <a href="{% url 'admin_department_add' %}"
+           class="action-card">
+
+            <div class="action-icon">
+
+                <i class="fa-solid fa-hospital"></i>
+
+            </div>
+
+            <h3>Add Department</h3>
+
+            <p>
+                Create and manage hospital departments.
+            </p>
+
+            <span>
+
+                Add Department
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+        </a>
+
+
+        <!-- REGISTER DOCTOR -->
+
+        <button type="button"
+                class="action-card"
+                data-feature="Register Doctor">
+
+            <div class="action-icon">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+            </div>
+
+            <h3>Register Doctor</h3>
+
+            <p>
+                Add doctors and assign their departments.
+            </p>
+
+            <span>
+
+                Manage Doctors
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+        </button>
+
+
+        <!-- CREATE SCHEDULE -->
+
+        <button type="button"
+                class="action-card"
+                data-feature="Create Schedule">
+
+            <div class="action-icon">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+            </div>
+
+            <h3>Create Schedule</h3>
+
+            <p>
+                Configure consultation hours and capacity.
+            </p>
+
+            <span>
+
+                Manage Schedules
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+        </button>
+
+
+        <!-- MONITOR QUEUES -->
+
+        <button type="button"
+                class="action-card"
+                data-feature="Live Queue Monitoring">
+
+            <div class="action-icon">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+            </div>
+
+            <h3>Monitor Queues</h3>
+
+            <p>
+                Monitor hospital queues and patient flow.
+            </p>
+
+            <span>
+
+                View Live Queues
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </span>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================
+     RECENT APPOINTMENTS
+======================================= -->
+
+<section class="section table-card">
+
+    <div class="table-header">
+
+        <div>
+
+            <h2>Recent Appointments</h2>
+
+            <p>
+                Latest appointment bookings across departments
+            </p>
+
+        </div>
+
+        <button type="button"
+                class="outline-button"
+                data-feature="Appointments">
+
+            View All
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+
+    {% if recent_appointments %}
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Patient</th>
+
+                        <th>Department</th>
+
+                        <th>Doctor</th>
+
+                        <th>Date</th>
+
+                        <th>Mode</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for appointment in recent_appointments %}
+
+                    <tr>
+
+                        <!-- PATIENT DETAILS -->
+
+                        <td>
+
+                            <strong>
+
+                                {{ appointment.patient.full_name }}
+
+                            </strong>
+
+                            <small>
+
+                                {{ appointment.patient.patient_id }}
+
+                            </small>
+
+                        </td>
+
+
+                        <!-- DEPARTMENT -->
+
+                        <td>
+
+                            {{ appointment.department.name }}
+
+                        </td>
+
+
+                        <!-- DOCTOR -->
+
+                        <td>
+
+                            {{ appointment.doctor }}
+
+                        </td>
+
+
+                        <!-- APPOINTMENT DATE -->
+
+                        <td>
+
+                            {{ appointment.scheduled_date|date:"d M Y" }}
+
+                        </td>
+
+
+                        <!-- CONSULTATION MODE -->
+
+                        <td>
+
+                            {{ appointment.get_consult_type_display }}
+
+                        </td>
+
+
+                        <!-- APPOINTMENT STATUS -->
+
+                        <td>
+
+                            <span class="status {{ appointment.status }}">
+
+                                {{ appointment.get_status_display }}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty-state">
+
+            <div class="empty-icon">
+
+                <i class="fa-regular fa-calendar-days"></i>
+
+            </div>
+
+            <h3>No appointments yet</h3>
+
+            <p>
+                Patient appointments will appear here
+                once bookings are made.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- ======================================
+     FOOTER
+======================================= -->
+
+<footer class="dashboard-footer">
+
+    &copy; {% now "Y" %} CuraSync.
+    Hospital Administration Portal.
+
+</footer>
+
+
+{% endblock %}

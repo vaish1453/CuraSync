@@ -1,0 +1,547 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Tokens Generated | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/multi_department.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="header-content">
+
+            <a href="{% url 'patient_dashboard' %}"
+               class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Dashboard
+
+            </a>
+
+            <div class="brand">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+
+                CuraSync
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="success-container">
+
+        <!-- SUCCESS MESSAGE -->
+
+        <section class="success-heading">
+
+            <div class="success-icon">
+
+                {% if visit.status == "scheduled" %}
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                {% else %}
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                {% endif %}
+
+            </div>
+
+            {% if visit.status == "scheduled" %}
+
+                <h1>Digital Tokens Generated Successfully!</h1>
+
+                <p>
+                    Your synchronized multi-department
+                    consultation plan has been confirmed.
+                </p>
+
+            {% else %}
+
+                <h1>Multi-Department Visit Details</h1>
+
+                <p>
+                    Current visit status:
+                    {{ visit.get_status_display }}
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- VISIT DETAILS -->
+
+        <section class="visit-details-card">
+
+            <h2>
+
+                <i class="fa-solid fa-clipboard-list"></i>
+
+                Visit Details
+
+            </h2>
+
+            <div class="detail-row">
+
+                <span>Visit ID</span>
+
+                <strong>
+                    VIS-{{ visit.id|stringformat:"05d" }}
+                </strong>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span>Patient Name</span>
+
+                <strong>{{ patient.full_name }}</strong>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span>Patient ID</span>
+
+                <strong>{{ patient.patient_id }}</strong>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span>Consultation Date</span>
+
+                <strong>
+                    {{ visit.visit_date|date:"d F Y" }}
+                </strong>
+
+            </div>
+
+
+            {% if has_physical_consultation %}
+
+            <div class="detail-row">
+
+                <span>Recommended Hospital Arrival</span>
+
+                <strong>
+                    {{ recommended_arrival|default:"Not available" }}
+                </strong>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="detail-row">
+
+                <span>Estimated Completion</span>
+
+                <strong>
+                    {{ estimated_completion|default:"Not available" }}
+                </strong>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span>Estimate Type</span>
+
+                <strong>{{ estimate_type|title }}</strong>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span>Queue Status</span>
+
+                <strong>{{ queue_status_label }}</strong>
+
+            </div>
+
+            <div class="detail-row">
+
+                <span>Visit Status</span>
+
+                <strong class="status-badge">
+                    {{ visit.get_status_display }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYNCHRONIZED CONSULTATION PLAN -->
+
+        <section class="confirmed-schedule">
+
+            <h2>Your Synchronized Consultation Plan</h2>
+
+            <p>
+                Follow the recommended consultation order below.
+                All consultation timings are initial estimates.
+            </p>
+
+
+            {% for appointment in appointments %}
+
+            <article class="confirmed-appointment">
+
+                <!-- CONSULTATION ORDER -->
+
+                <div class="confirmed-order">
+
+                    <span class="step-number">
+
+                        {{ appointment.recommended_order }}
+
+                    </span>
+
+                    <div>
+
+                        <span class="visit-label">
+
+                            {% if forloop.first %}
+
+                                FIRST CONSULTATION
+
+                            {% else %}
+
+                                SECOND CONSULTATION
+
+                            {% endif %}
+
+                        </span>
+
+                        <h2>
+                            {{ appointment.department.name }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DIGITAL TOKEN -->
+
+                <div class="digital-token">
+
+                    <p>
+
+                        <i class="fa-solid fa-ticket"></i>
+
+                        YOUR DIGITAL TOKEN
+
+                    </p>
+
+                    <h2>
+                        {{ appointment.token.display_code }}
+                    </h2>
+
+                    <span>
+                        {{ appointment.department.name }}
+                    </span>
+
+                    <p>
+                        {{ visit.visit_date|date:"d M Y" }}
+                    </p>
+
+                    {% if not appointment.token.is_active %}
+
+                        <p>Token inactive</p>
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- CONSULTATION DETAILS -->
+
+                <div class="detail-row">
+
+                    <span>Doctor</span>
+
+                    <strong>
+                        Dr. {{ appointment.doctor.user.get_full_name|default:appointment.doctor.user.username }}
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Initial Estimated Consultation</span>
+
+                    <strong>
+                        {{ appointment.initial_consultation|default:"Not available" }}
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Estimated Completion</span>
+
+                    <strong>
+                        {{ appointment.initial_completion|default:"Not available" }}
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Consultation Mode</span>
+
+                    <strong>
+
+                        {% if appointment.consult_type == "in_person" %}
+
+                            In Person
+
+                        {% else %}
+
+                            Virtual Consultation
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+
+                <!-- PHYSICAL CONSULTATION LOCATION -->
+
+                {% if appointment.consult_type == "in_person" %}
+
+                <div class="detail-row">
+
+                    <span>Floor Location</span>
+
+                    <strong>
+                        {{ appointment.department.floor_location|default:"Contact reception" }}
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Room Number</span>
+
+                    <strong>
+                        {{ appointment.department.room_number|default:"Contact reception" }}
+                    </strong>
+
+                </div>
+
+                {% endif %}
+
+
+                <div class="detail-row">
+
+                    <span>Booking Status</span>
+
+                    <strong class="status-badge">
+
+                        {{ appointment.get_status_display }}
+
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Token Status</span>
+
+                    <strong>
+
+                        {% if appointment.token.is_active %}
+
+                            Active
+
+                        {% else %}
+
+                            Inactive
+
+                        {% endif %}
+
+                    </strong>
+
+                </div>
+
+            </article>
+
+
+            {% if not forloop.last %}
+
+            <div class="schedule-connector">
+
+                <i class="fa-solid fa-arrow-down"></i>
+
+                <span>Next recommended consultation</span>
+
+            </div>
+
+            {% endif %}
+
+
+            {% empty %}
+
+                <p>No consultations found for this visit.</p>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- ESTIMATION INFORMATION -->
+
+        <section class="instruction-card">
+
+            <h2>
+
+                <i class="fa-solid fa-clock"></i>
+
+                About Your Consultation Estimates
+
+            </h2>
+
+            <p>{{ estimate_message }}</p>
+
+            <p>
+                These timings are preliminary estimates,
+                not fixed consultation commitments.
+                Actual timings may vary depending on
+                doctor availability and queue progress.
+            </p>
+
+        </section>
+
+
+        <!-- PATIENT INSTRUCTIONS -->
+
+        <section class="instruction-card">
+
+            <h2>
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                Important Instructions
+
+            </h2>
+
+            <ul>
+
+                <li>
+                    Follow the recommended consultation order.
+                </li>
+
+                <li>
+                    Keep both digital tokens available.
+                </li>
+
+                {% if has_physical_consultation %}
+
+                <li>
+                    Follow your recommended hospital arrival time.
+                </li>
+
+                <li>
+                    Check the floor location and room number
+                    before proceeding to your next consultation.
+                </li>
+
+                {% endif %}
+
+                {% for appointment in appointments %}
+
+                    {% if appointment.consult_type == "video" %}
+
+                    <li>
+                        Your virtual consultation with
+                        {{ appointment.department.name }}
+                        has been booked. Online consultation
+                        access is not yet enabled.
+                    </li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+                <li>
+                    Actual consultation timings may change
+                    depending on hospital conditions.
+                </li>
+
+                <li>
+                    If your first consultation is delayed,
+                    contact hospital staff for assistance.
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- NAVIGATION BUTTONS -->
+
+        <div class="success-actions">
+
+            <a href="{% url 'patient_dashboard' %}"
+               class="primary-button">
+
+                <i class="fa-solid fa-house"></i>
+
+                Back to Dashboard
+
+            </a>
+
+            <a href="{% url 'patient_multi_department_booking' %}"
+               class="secondary-button">
+
+                <i class="fa-solid fa-ticket"></i>
+
+                Book Another Visit
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="page-footer">
+
+        <p>
+            &copy; {% now "Y" %} CuraSync.
+            Smarter Healthcare, Better Experience.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

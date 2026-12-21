@@ -1,0 +1,301 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Registration | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/register.css' %}?v=1">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<header class="register-header">
+
+    <a href="{% url 'home' %}" class="brand">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+        CuraSync
+
+    </a>
+
+    <form method="post"
+          action="{% url 'patient_logout' %}">
+
+        {% csrf_token %}
+
+        <button class="logout-button" type="submit">
+
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </form>
+
+</header>
+
+
+<main class="register-container">
+
+    <div class="register-card">
+
+        <div class="register-icon">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+        </div>
+
+        <span class="step-label">
+
+            STEP 2 OF 2
+
+        </span>
+
+        <h1>Complete your profile</h1>
+
+        <p class="subtitle">
+
+            Just a few details to get started with CuraSync.
+
+        </p>
+
+
+        <!-- VERIFIED MOBILE NUMBER -->
+
+        <div class="verified-phone">
+
+            <i class="fa-solid fa-mobile-screen-button"></i>
+
+            <div class="phone-details">
+
+                <span>Mobile number</span>
+
+                <strong>{{ phone }}</strong>
+
+            </div>
+
+            <span class="verified-label">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Verified
+
+            </span>
+
+        </div>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <form method="post"
+              action="{% url 'patient_register' %}">
+
+            {% csrf_token %}
+
+
+            <!-- FULL NAME -->
+
+            <div class="form-group">
+
+                <label for="full_name">
+
+                    Full name <span>*</span>
+
+                </label>
+
+                <input
+                    type="text"
+                    id="full_name"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    maxlength="100"
+                    autocomplete="name"
+                    value="{{ values.full_name|default:'' }}"
+                    required
+                >
+
+                {% for error in errors.full_name %}
+
+                    <p class="error-message">
+
+                        {{ error }}
+
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- AGE -->
+
+            <div class="form-group">
+
+                <label for="age">
+
+                    Age <span>*</span>
+
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    placeholder="Enter your age"
+                    min="0"
+                    max="120"
+                    value="{{ values.age|default_if_none:'' }}"
+                    required
+                >
+
+                {% for error in errors.age %}
+
+                    <p class="error-message">
+
+                        {{ error }}
+
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- GENDER -->
+
+            <fieldset class="form-group gender-fieldset">
+
+                <legend>
+
+                    Gender <span>*</span>
+
+                </legend>
+
+                <div class="gender-options">
+
+                    <label class="gender-option">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="M"
+                            {% if values.gender == "M" %}checked{% endif %}
+                            required
+                        >
+
+                        Male
+
+                    </label>
+
+                    <label class="gender-option">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="F"
+                            {% if values.gender == "F" %}checked{% endif %}
+                            required
+                        >
+
+                        Female
+
+                    </label>
+
+                    <label class="gender-option">
+
+                        <input
+                            type="radio"
+                            name="gender"
+                            value="O"
+                            {% if values.gender == "O" %}checked{% endif %}
+                            required
+                        >
+
+                        Other
+
+                    </label>
+
+                </div>
+
+                {% for error in errors.gender %}
+
+                    <p class="error-message">
+
+                        {{ error }}
+
+                    </p>
+
+                {% endfor %}
+
+            </fieldset>
+
+
+            {% for error in errors.non_field_errors %}
+
+                <p class="error-message">
+
+                    {{ error }}
+
+                </p>
+
+            {% endfor %}
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit" class="register-button">
+
+                Complete Registration
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+
+        <p class="patient-id-note">
+
+            <i class="fa-solid fa-id-card"></i>
+
+            Your unique Patient ID will be generated automatically.
+
+        </p>
+
+        <div class="security-note">
+
+            <i class="fa-solid fa-lock"></i>
+
+            Secure patient registration
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    &copy; {% now "Y" %} CuraSync.
+    All rights reserved.
+
+</footer>
+
+</body>
+
+</html>

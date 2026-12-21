@@ -1,0 +1,234 @@
+{% extends "admin_portal/base.html" %}
+{% load static %}
+
+{% block title %}{{ form_title }}{% endblock %}
+
+{% block page_title %}{{ form_title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/departments.css' %}?v=1">
+{% endblock %}
+
+
+{% block content %}
+
+<a href="{% url 'admin_department_list' %}"
+   class="back-link">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Departments
+
+</a>
+
+
+<div class="department-form-card">
+
+    <div class="form-heading">
+
+        <div class="form-heading-icon">
+
+            <i class="fa-solid fa-hospital"></i>
+
+        </div>
+
+        <div>
+
+            <h2>{{ form_title }}</h2>
+
+            {% if is_edit %}
+
+            <p>Update the department information.</p>
+
+            {% else %}
+
+            <p>
+                Enter the details to create a hospital department.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <form method="post" class="department-form">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+
+            <div class="alert error">
+
+                {{ form.non_field_errors }}
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- DEPARTMENT NAME -->
+
+        <div class="form-group">
+
+            <label for="{{ form.name.id_for_label }}">
+
+                Department Name
+
+                <span class="required">*</span>
+
+            </label>
+
+            {{ form.name }}
+
+            {% for error in form.name.errors %}
+
+                <span class="field-error">
+
+                    {{ error }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- FLOOR LOCATION -->
+
+        <div class="form-group">
+
+            <label for="{{ form.floor_location.id_for_label }}">
+
+                Floor Location
+
+            </label>
+
+            {{ form.floor_location }}
+
+            {% for error in form.floor_location.errors %}
+
+                <span class="field-error">
+
+                    {{ error }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ROOM NUMBER -->
+
+        <div class="form-group">
+
+            <label for="{{ form.room_number.id_for_label }}">
+
+                Room Number
+
+            </label>
+
+            {{ form.room_number }}
+
+            {% for error in form.room_number.errors %}
+
+                <span class="field-error">
+
+                    {{ error }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+
+        <div class="form-group">
+
+            <label for="{{ form.description.id_for_label }}">
+
+                Description
+
+            </label>
+
+            {{ form.description }}
+
+            {% for error in form.description.errors %}
+
+                <span class="field-error">
+
+                    {{ error }}
+
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="form-note">
+
+            <i class="fa-solid fa-circle-info"></i>
+
+            <p>
+
+                {% if is_edit %}
+
+                    Updating department information will
+                    preserve its doctors and appointment records.
+
+                {% else %}
+
+                    New departments are active by default.
+                    Doctors and consultation schedules must
+                    be configured before patients can book.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="form-actions">
+
+            <a href="{% url 'admin_department_list' %}"
+               class="outline-button">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="primary-button">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                {% if is_edit %}
+
+                    Save Changes
+
+                {% else %}
+
+                    Create Department
+
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

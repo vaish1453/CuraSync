@@ -1,0 +1,27 @@
+﻿
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Patient files and database backups
+media/
+*.sqlite3
+*.sql
+*.dump
+*.backup
+*.log
+
+# Editor files
+.vscode/
+.idea/
+

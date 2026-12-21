@@ -1,0 +1,497 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book Digital Token | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/booking.css' %}?v=2">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="booking-header">
+
+        <a href="{% url 'patient_dashboard' %}" class="brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            CuraSync
+        </a>
+
+        <div class="patient-info">
+            <i class="fa-regular fa-user"></i>
+            {{ patient.full_name }}
+        </div>
+
+    </header>
+
+    <main class="booking-container">
+
+        <a href="{% url 'patient_dashboard' %}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+
+        <div class="page-heading">
+
+            <h1>Book a Digital Token</h1>
+
+            <p>
+                Book your consultation token and receive
+                an initial estimated consultation time
+                with CuraSync smart scheduling.
+            </p>
+
+        </div>
+
+        <form id="bookingForm"
+              data-doctors-url="{% url 'patient_department_doctors' %}"
+              data-slots-url="{% url 'patient_doctor_slots' %}"
+              data-confirm-url="{% url 'patient_confirm_appointment' %}">
+
+            {% csrf_token %}
+
+            <div class="booking-layout">
+
+                <div class="booking-main">
+
+                    <!-- STEP 1: DEPARTMENT -->
+
+                    <section class="booking-card">
+
+                        <div class="section-title">
+                            <span class="step-number">1</span>
+                            <h2>Select Department</h2>
+                        </div>
+
+                        <label for="department">Department</label>
+
+                        <select id="department"
+                                name="department_id"
+                                required>
+
+                            <option value="">
+                                Choose a department
+                            </option>
+
+                            {% for department in departments %}
+
+                                <option value="{{ department.id }}">
+                                    {{ department.name }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </section>
+
+                    <!-- STEP 2: DOCTOR -->
+
+                    <section class="booking-card">
+
+                        <div class="section-title">
+                            <span class="step-number">2</span>
+                            <h2>Select Doctor</h2>
+                        </div>
+
+                        <div id="doctorList" class="doctor-list">
+
+                            <p class="placeholder-text">
+                                Select a department to view
+                                available doctors.
+                            </p>
+
+                        </div>
+
+                        <input type="hidden"
+                               name="doctor_id"
+                               id="doctorId">
+
+                    </section>
+
+                    <!-- STEP 3: CONSULTATION DETAILS -->
+
+                    <section class="booking-card">
+
+                        <div class="section-title">
+                            <span class="step-number">3</span>
+                            <h2>Consultation Details</h2>
+                        </div>
+
+                        <label>Consultation Mode</label>
+
+                        <div class="mode-grid">
+
+                            <label class="mode-option">
+
+                                <input type="radio"
+                                       name="consult_type"
+                                       value="in_person"
+                                       checked>
+
+                                <i class="fa-solid fa-hospital"></i>
+
+                                <span>
+                                    <strong>In-person</strong>
+                                    <small>Visit the hospital</small>
+                                </span>
+
+                            </label>
+
+                            <label class="mode-option">
+
+                                <input type="radio"
+                                       name="consult_type"
+                                       value="video">
+
+                                <i class="fa-solid fa-video"></i>
+
+                                <span>
+                                    <strong>Video</strong>
+                                    <small>Consult remotely</small>
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                        <label for="appointmentDate">
+                            Consultation Date
+                        </label>
+
+                        <input type="date"
+                               id="appointmentDate"
+                               name="date"
+                               min="{{ today|date:'Y-m-d' }}"
+                               value="{{ today|date:'Y-m-d' }}"
+                               required>
+
+                    </section>
+
+                    <!-- STEP 4: SMART TOKEN ALLOCATION -->
+
+                    <section class="booking-card">
+
+                        <div class="section-title">
+
+                            <span class="step-number">4</span>
+
+                            <h2>Smart Token Allocation</h2>
+
+                        </div>
+
+                        <div id="slotMessage"
+                             class="placeholder-text"
+                             aria-live="polite">
+
+                            Select a doctor and consultation date
+                            to check token availability.
+
+                        </div>
+
+                        <!-- INITIAL CONSULTATION ESTIMATE -->
+
+                        <div id="recommendedSlotCard"
+                             class="recommended-slot"
+                             hidden>
+
+                            <div class="recommendation-icon">
+
+                                <i class="fa-solid fa-clock"></i>
+
+                            </div>
+
+                            <div class="recommendation-details">
+
+                                <span class="recommendation-label">
+                                    Initial Estimated Consultation
+                                </span>
+
+                                <h3 id="recommendedTime"></h3>
+
+                                <p>
+                                    Automatically estimated based on
+                                    availability and scheduling rules.
+                                </p>
+
+                                <p id="arrivalDetails">
+
+                                    <strong id="arrivalLabel">
+                                        Recommended arrival:
+                                    </strong>
+
+                                    <span id="recommendedArrival">
+                                        --
+                                    </span>
+
+                                </p>
+
+                                <p>
+
+                                    <strong>Estimated completion:</strong>
+
+                                    <span id="estimatedCompletion">
+                                        --
+                                    </span>
+
+                                </p>
+
+                                <p>
+
+                                    <strong>Queue status:</strong>
+
+                                    <span id="queueStatus">
+                                        --
+                                    </span>
+
+                                </p>
+
+                                <p id="estimateMessage">
+
+                                    This is a preliminary estimate,
+                                    not a fixed consultation time.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TOKEN ALLOCATION INFORMATION -->
+
+                        <div id="selectedSlotCard"
+                             class="selected-slot-info"
+                             hidden>
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            <div>
+
+                                <span>
+                                    Initial consultation estimate
+                                </span>
+
+                                <strong id="selectedTime"></strong>
+
+                            </div>
+
+                        </div>
+
+                        <!-- LEGACY ELEMENTS FOR JS COMPATIBILITY -->
+
+                        <div hidden>
+
+                            <button type="button"
+                                    id="toggleAlternatives"
+                                    class="alternative-toggle"
+                                    aria-expanded="false"
+                                    aria-controls="alternativePanel"
+                                    hidden>
+
+                                <span>Alternative allocation</span>
+
+                                <i class="fa-solid fa-chevron-down"></i>
+
+                            </button>
+
+                            <div id="alternativePanel" hidden>
+
+                                <div id="slotList"
+                                     class="slot-grid">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <input type="hidden"
+                               id="slotId"
+                               name="slot_id">
+
+                    </section>
+
+                    <!-- STEP 5: REASON -->
+
+                    <section class="booking-card">
+
+                        <div class="section-title">
+
+                            <span class="step-number">5</span>
+
+                            <h2>Reason for Consultation</h2>
+
+                        </div>
+
+                        <label for="reason">
+                            Describe your symptoms (optional)
+                        </label>
+
+                        <textarea id="reason"
+                                  name="reason"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="Enter your reason for consultation..."></textarea>
+
+                    </section>
+
+                </div>
+
+                <!-- TOKEN BOOKING SUMMARY -->
+
+                <aside class="booking-summary">
+
+                    <h2>Token Booking Summary</h2>
+
+                    <div class="summary-item">
+
+                        <span>Patient</span>
+
+                        <strong>{{ patient.full_name }}</strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Department</span>
+
+                        <strong id="summaryDepartment">
+                            Not selected
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Doctor</span>
+
+                        <strong id="summaryDoctor">
+                            Not selected
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Consultation Mode</span>
+
+                        <strong id="summaryMode">
+                            In-person
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Consultation Date</span>
+
+                        <strong id="summaryDate">
+                            {{ today|date:"d M Y" }}
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Estimated Consultation</span>
+
+                        <strong id="summarySlot">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item"
+                         id="summaryArrivalRow">
+
+                        <span id="summaryArrivalLabel">
+                            Recommended Arrival
+                        </span>
+
+                        <strong id="summaryArrival">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Token Allocation</span>
+
+                        <strong id="summaryAllocation">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                    <div class="summary-item">
+
+                        <span>Estimate Type</span>
+
+                        <strong id="summaryEstimateType">
+                            Preliminary
+                        </strong>
+
+                    </div>
+
+                    <div class="booking-note">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p>
+                            Your digital token will be generated
+                            after successful booking. Consultation
+                            timings are preliminary estimates
+                            and may change depending on actual
+                            queue progress.
+                        </p>
+
+                    </div>
+
+                    <div id="bookingError"
+                         class="error-message"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                    <button type="submit"
+                            id="confirmButton"
+                            class="confirm-button"
+                            disabled>
+
+                        <i class="fa-solid fa-ticket"></i>
+
+                        Confirm &amp; Generate Token
+
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <footer class="booking-footer">
+
+        &copy; {% now "Y" %} CuraSync.
+        Smart healthcare, simplified.
+
+    </footer>
+
+    <script src="{% static 'js/booking.js' %}?v=3"></script>
+
+</body>
+
+</html>

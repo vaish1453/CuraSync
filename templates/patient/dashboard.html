@@ -1,0 +1,712 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/dashboard.css' %}?v=1">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- ===================================
+         SIDEBAR
+    ==================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{% url 'patient_dashboard' %}"
+           class="brand">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>CuraSync</span>
+
+        </a>
+
+        <p class="portal-label">PATIENT PORTAL</p>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="{% url 'patient_dashboard' %}"
+               class="nav-item active">
+
+                <i class="fa-solid fa-table-columns"></i>
+                Dashboard
+
+            </a>
+
+            <a href="{% url 'patient_book_appointment' %}"
+               class="nav-item"
+               style="text-decoration: none;">
+
+                <i class="fa-regular fa-calendar-plus"></i>
+                Book Appointment
+
+            </a>
+
+            <button class="nav-item"
+                    data-feature="My Appointments">
+
+                <i class="fa-regular fa-calendar-check"></i>
+                My Appointments
+
+            </button>
+
+            <button class="nav-item"
+                    data-feature="Live Queue Tracking">
+
+                <i class="fa-regular fa-clock"></i>
+                Live Queue
+
+            </button>
+
+            <button class="nav-item"
+                    data-feature="Digital Tokens">
+
+                <i class="fa-solid fa-qrcode"></i>
+                My Tokens
+
+            </button>
+
+            <button class="nav-item"
+                    data-feature="Video Consultation">
+
+                <i class="fa-solid fa-video"></i>
+                Video Consultation
+
+            </button>
+
+            <p class="nav-heading">HEALTH RECORDS</p>
+
+            <button class="nav-item"
+                    data-feature="Medical Records">
+
+                <i class="fa-regular fa-folder-open"></i>
+                Medical Records
+
+            </button>
+
+            <button class="nav-item"
+                    data-feature="Notifications">
+
+                <i class="fa-regular fa-bell"></i>
+                Notifications
+
+            </button>
+
+            <p class="nav-heading">ACCOUNT</p>
+
+            <button class="nav-item"
+                    id="profileButton">
+
+                <i class="fa-regular fa-user"></i>
+                My Profile
+
+            </button>
+
+            <form method="post"
+                  action="{% url 'patient_logout' %}">
+
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="nav-item logout">
+
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Logout
+
+                </button>
+
+            </form>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <i class="fa-solid fa-shield-halved"></i>
+
+            Patient Portal
+
+            <small>CuraSync &copy; {% now "Y" %}</small>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MOBILE OVERLAY -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         hidden></div>
+
+
+    <!-- ===================================
+         MAIN CONTENT
+    ==================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <h2>Dashboard</h2>
+
+                    <p>{{ today|date:"l, d F Y" }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification-button"
+                        data-feature="Notifications"
+                        aria-label="Notifications">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </button>
+
+                <div class="user-info">
+
+                    <div class="avatar">
+                        {{ initials }}
+                    </div>
+
+                    <div class="user-details">
+
+                        <strong>
+                            {{ patient.full_name }}
+                        </strong>
+
+                        <small>Patient</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- WELCOME BANNER -->
+
+            <section class="welcome-banner">
+
+                <div>
+
+                    <span class="welcome-label">
+                        YOUR HEALTHCARE COMPANION
+                    </span>
+
+                    <h1>Welcome, {{ first_name }}!</h1>
+
+                    <p>
+                        Manage your appointments, track queues
+                        and access your healthcare services
+                        in one place.
+                    </p>
+
+                    <div class="patient-id">
+
+                        <i class="fa-regular fa-id-card"></i>
+
+                        {{ patient.patient_id }}
+
+                    </div>
+
+                </div>
+
+                <div class="welcome-icon">
+
+                    <i class="fa-solid fa-heart-pulse"></i>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================
+                 STATISTICS
+            ==================================== -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon teal">
+
+                        <i class="fa-regular fa-calendar-check"></i>
+
+                    </div>
+
+                    <h2>{{ upcoming_count }}</h2>
+
+                    <p>Upcoming Appointments</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon blue">
+
+                        <i class="fa-solid fa-ticket"></i>
+
+                    </div>
+
+                    <h2>{{ active_tokens }}</h2>
+
+                    <p>Active Tokens</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon purple">
+
+                        <i class="fa-solid fa-video"></i>
+
+                    </div>
+
+                    <h2>{{ video_count }}</h2>
+
+                    <p>Video Consultations</p>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon orange">
+
+                        <i class="fa-regular fa-file-lines"></i>
+
+                    </div>
+
+                    <h2>{{ records_count }}</h2>
+
+                    <p>Medical Records</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- ===================================
+                 QUICK ACTIONS
+            ==================================== -->
+
+            <section class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Quick Actions</h2>
+
+                        <p>
+                            Access your healthcare services
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="actions-grid">
+
+                    <!-- BOOK APPOINTMENT -->
+
+                    <a class="action-card"
+                       href="{% url 'patient_book_appointment' %}"
+                       style="text-decoration: none;">
+
+                        <div class="action-icon">
+
+                            <i class="fa-regular fa-calendar-plus"></i>
+
+                        </div>
+
+                        <h3>Book Appointment</h3>
+
+                        <p>
+                            Schedule an in-person or video
+                            consultation.
+                        </p>
+
+                        <span class="action-link">
+
+                            Get started
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </span>
+
+                    </a>
+
+
+                    <!-- MULTI-DEPARTMENT BOOKING -->
+
+                    <a class="action-card"
+                       href="{% url 'patient_multi_department_booking' %}"
+                       style="text-decoration: none;">
+
+                        <div class="action-icon">
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <h3>Multi-Department Booking</h3>
+
+                        <p>
+                            Coordinate appointments across
+                            multiple departments.
+                        </p>
+
+                        <span class="action-link">
+
+                            Plan your visit
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </span>
+
+                    </a>
+
+
+                    <!-- LIVE QUEUE -->
+
+                    <button class="action-card"
+                            data-feature="Live Queue Tracking">
+
+                        <div class="action-icon">
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                        </div>
+
+                        <h3>Track Live Queue</h3>
+
+                        <p>
+                            View queue progress and estimated
+                            waiting time.
+                        </p>
+
+                        <span class="action-link">
+
+                            Track queue
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </span>
+
+                    </button>
+
+
+                    <!-- DIGITAL TOKEN -->
+
+                    <button class="action-card"
+                            data-feature="Digital Tokens">
+
+                        <div class="action-icon">
+
+                            <i class="fa-solid fa-qrcode"></i>
+
+                        </div>
+
+                        <h3>View Digital Token</h3>
+
+                        <p>
+                            Access your appointment token
+                            for hospital check-in.
+                        </p>
+
+                        <span class="action-link">
+
+                            View token
+                            <i class="fa-solid fa-arrow-right"></i>
+
+                        </span>
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- ===================================
+                 UPCOMING APPOINTMENTS
+            ==================================== -->
+
+            <section class="appointments-panel">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Upcoming Appointments</h2>
+
+                        <p>
+                            Your scheduled doctor consultations
+                        </p>
+
+                    </div>
+
+                    <button class="text-button"
+                            data-feature="My Appointments">
+
+                        View all
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </div>
+
+                {% if upcoming_appointments %}
+
+                    <div class="appointment-list">
+
+                        {% for appointment in upcoming_appointments %}
+
+                            <article class="appointment-row">
+
+                                <div class="appointment-icon">
+
+                                    <i class="fa-solid fa-user-doctor"></i>
+
+                                </div>
+
+                                <div class="appointment-info">
+
+                                    <h3>
+                                        Dr. {{ appointment.doctor.user.get_full_name|default:appointment.doctor.user.username }}
+                                    </h3>
+
+                                    <p>
+                                        {{ appointment.department.name }}
+                                    </p>
+
+                                    <small>
+
+                                        {{ appointment.scheduled_date|date:"d M Y" }}
+
+                                        |
+
+                                        {{ appointment.scheduled_time|time:"h:i A" }}
+
+                                    </small>
+
+                                </div>
+
+                                <div class="appointment-mode">
+
+                                    {{ appointment.get_consult_type_display }}
+
+                                </div>
+
+                                <span class="status-badge">
+
+                                    {{ appointment.get_status_display }}
+
+                                </span>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+
+                            <i class="fa-regular fa-calendar-days"></i>
+
+                        </div>
+
+                        <h3>No upcoming appointments</h3>
+
+                        <p>
+                            Book an appointment to get started
+                            with your healthcare journey.
+                        </p>
+
+                        <a class="primary-button"
+                           href="{% url 'patient_book_appointment' %}"
+                           style="text-decoration: none;">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Book an Appointment
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                &copy; {% now "Y" %} CuraSync.
+                Smart healthcare, simplified.
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ===================================
+     PATIENT PROFILE DIALOG
+==================================== -->
+
+<dialog id="profileDialog" class="portal-dialog">
+
+    <div class="dialog-header">
+
+        <h2>My Profile</h2>
+
+        <button class="close-button"
+                data-close="profileDialog"
+                aria-label="Close profile">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="profile-avatar">
+
+        {{ initials }}
+
+    </div>
+
+    <div class="profile-fields">
+
+        <div>
+            <span>Patient ID</span>
+            <strong>{{ patient.patient_id }}</strong>
+        </div>
+
+        <div>
+            <span>Full Name</span>
+            <strong>{{ patient.full_name }}</strong>
+        </div>
+
+        <div>
+            <span>Mobile Number</span>
+            <strong>{{ request.user.phone }}</strong>
+        </div>
+
+        <div>
+            <span>Age</span>
+            <strong>{{ patient.age }} years</strong>
+        </div>
+
+        <div>
+            <span>Gender</span>
+            <strong>{{ patient.get_gender_display }}</strong>
+        </div>
+
+    </div>
+
+    <button class="primary-button full-width"
+            data-close="profileDialog">
+
+        Close
+
+    </button>
+
+</dialog>
+
+
+<!-- ===================================
+     FEATURE DEVELOPMENT MESSAGE
+==================================== -->
+
+<dialog id="featureDialog" class="portal-dialog">
+
+    <div class="dialog-header">
+
+        <h2 id="featureTitle">Feature</h2>
+
+        <button class="close-button"
+                data-close="featureDialog"
+                aria-label="Close message">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+    </div>
+
+    <div class="feature-message">
+
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+
+        <h3>Coming Soon</h3>
+
+        <p>
+            This feature is currently under development.
+            It will be available in an upcoming update.
+        </p>
+
+    </div>
+
+    <button class="primary-button full-width"
+            data-close="featureDialog">
+
+        Okay
+
+    </button>
+
+</dialog>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="{% static 'js/dashboard.js' %}?v=1"></script>
+
+</body>
+
+</html>

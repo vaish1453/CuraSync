@@ -1,0 +1,258 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/admin_login.css' %}?v=1">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="login-layout">
+
+    <!-- LEFT BANNER -->
+
+    <aside class="login-banner">
+
+        <div class="brand">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            CuraSync
+
+        </div>
+
+        <div class="banner-content">
+
+            <span class="portal-label">
+                HOSPITAL ADMINISTRATION
+            </span>
+
+            <h1>
+                Smarter management.<br>
+                Better healthcare.
+            </h1>
+
+            <p>
+                Manage hospital operations, doctors,
+                departments and patient services from
+                one centralized platform.
+            </p>
+
+            <div class="benefits">
+
+                <div class="benefit">
+
+                    <i class="fa-solid fa-hospital"></i>
+
+                    Department Management
+
+                </div>
+
+                <div class="benefit">
+
+                    <i class="fa-solid fa-user-doctor"></i>
+
+                    Doctor Management
+
+                </div>
+
+                <div class="benefit">
+
+                    <i class="fa-regular fa-calendar-days"></i>
+
+                    Schedule Management
+
+                </div>
+
+                <div class="benefit">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Hospital Analytics
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="banner-footer">
+
+            &copy; {% now "Y" %} CuraSync.
+            Hospital Administration Portal.
+
+        </div>
+
+    </aside>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+
+    <main class="login-main">
+
+        <div class="login-card">
+
+            <div class="login-icon">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+            </div>
+
+            <span class="section-label">
+                ADMINISTRATOR ACCESS
+            </span>
+
+            <h2>Welcome back!</h2>
+
+            <p class="subtitle">
+
+                Sign in to your hospital administration account.
+
+            </p>
+
+            {% if error %}
+
+                <div class="error-message" role="alert">
+
+                    <i class="fa-solid fa-circle-exclamation"></i>
+
+                    {{ error }}
+
+                </div>
+
+            {% endif %}
+
+
+            <form method="post"
+                  action="{% url 'admin_login' %}">
+
+                {% csrf_token %}
+
+
+                <!-- USERNAME -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            value="{{ username }}"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+
+                    Sign In
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="access-note">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                <div>
+
+                    <strong>Restricted Access</strong>
+
+                    <p>
+                        This portal is intended for authorized
+                        hospital administrators only.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="security-note">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Secure administrator authentication
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="{% static 'js/admin_login.js' %}?v=1"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,780 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Multi-Department Token Booking | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/multi_department.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="page-header">
+
+        <div class="header-content">
+
+            <a href="{% url 'patient_dashboard' %}"
+               class="back-button">
+
+                <i class="fa-solid fa-arrow-left"></i>
+                Dashboard
+
+            </a>
+
+            <div class="brand">
+
+                <i class="fa-solid fa-heart-pulse"></i>
+                CuraSync
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="page-intro">
+
+            <div class="intro-icon">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+            </div>
+
+            <h1>Multi-Department Token Booking</h1>
+
+            <p>
+                Book digital tokens for two departments
+                on the same day. CuraSync intelligently
+                synchronizes your consultations to reduce
+                unnecessary waiting gaps.
+            </p>
+
+        </section>
+
+
+        <!-- PATIENT INFORMATION -->
+
+        <section class="patient-info">
+
+            <div class="patient-icon">
+
+                <i class="fa-solid fa-user"></i>
+
+            </div>
+
+            <div>
+
+                <span>Booking for</span>
+
+                <h3>{{ patient.full_name }}</h3>
+
+                <p>{{ patient.patient_id }}</p>
+
+            </div>
+
+        </section>
+
+
+        <div class="booking-layout">
+
+            <!-- BOOKING FORM -->
+
+            <form id="multiBookingForm"
+
+                  data-doctors-url="{% url 'patient_department_doctors' %}"
+
+                  data-plan-url="{% url 'patient_multi_department_plan' %}"
+
+                  data-confirm-url="{% url 'patient_multi_department_confirm' %}">
+
+                {% csrf_token %}
+
+
+                <!-- FIRST DEPARTMENT -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <span class="step-number">1</span>
+
+                        <div>
+
+                            <h2>Department Selection 1</h2>
+
+                            <p>Select a department for consultation.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="department1">
+                            Department
+                        </label>
+
+                        <select id="department1"
+                                name="department1_id"
+                                required>
+
+                            <option value="">
+                                Select department
+                            </option>
+
+                            {% for department in departments %}
+
+                                <option value="{{ department.id }}">
+
+                                    {{ department.name }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="doctor1">
+                            Doctor
+                        </label>
+
+                        <select id="doctor1"
+                                name="doctor1_id"
+                                required
+                                disabled>
+
+                            <option value="">
+                                Select department first
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Consultation Mode</label>
+
+                        <div class="mode-options">
+
+                            <label class="mode-option">
+
+                                <input type="radio"
+                                       name="consult_type1"
+                                       value="in_person"
+                                       checked>
+
+                                <i class="fa-solid fa-hospital"></i>
+
+                                <span>In Person</span>
+
+                            </label>
+
+
+                            <label class="mode-option">
+
+                                <input type="radio"
+                                       name="consult_type1"
+                                       value="video">
+
+                                <i class="fa-solid fa-video"></i>
+
+                                <span>Virtual</span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reason1">
+
+                            Reason for consultation (Optional)
+
+                        </label>
+
+                        <textarea id="reason1"
+                                  name="reason1"
+                                  rows="3"
+                                  maxlength="1000"
+                                  placeholder="Briefly describe your concern"></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SECOND DEPARTMENT -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <span class="step-number">2</span>
+
+                        <div>
+
+                            <h2>Department Selection 2</h2>
+
+                            <p>Select another department.</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="department2">
+                            Department
+                        </label>
+
+                        <select id="department2"
+                                name="department2_id"
+                                required>
+
+                            <option value="">
+                                Select department
+                            </option>
+
+                            {% for department in departments %}
+
+                                <option value="{{ department.id }}">
+
+                                    {{ department.name }}
+
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="doctor2">
+                            Doctor
+                        </label>
+
+                        <select id="doctor2"
+                                name="doctor2_id"
+                                required
+                                disabled>
+
+                            <option value="">
+                                Select department first
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Consultation Mode</label>
+
+                        <div class="mode-options">
+
+                            <label class="mode-option">
+
+                                <input type="radio"
+                                       name="consult_type2"
+                                       value="in_person"
+                                       checked>
+
+                                <i class="fa-solid fa-hospital"></i>
+
+                                <span>In Person</span>
+
+                            </label>
+
+
+                            <label class="mode-option">
+
+                                <input type="radio"
+                                       name="consult_type2"
+                                       value="video">
+
+                                <i class="fa-solid fa-video"></i>
+
+                                <span>Virtual</span>
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reason2">
+
+                            Reason for consultation (Optional)
+
+                        </label>
+
+                        <textarea id="reason2"
+                                  name="reason2"
+                                  rows="3"
+                                  maxlength="1000"
+                                  placeholder="Briefly describe your concern"></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CONSULTATION DATE -->
+
+                <section class="form-card">
+
+                    <div class="section-heading">
+
+                        <span class="step-number">3</span>
+
+                        <div>
+
+                            <h2>Consultation Date</h2>
+
+                            <p>
+                                Select a common date for both consultations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="appointmentDate">
+
+                            Preferred Date
+
+                        </label>
+
+                        <input type="date"
+                               id="appointmentDate"
+                               name="date"
+                               min="{{ today }}"
+                               value="{{ today }}"
+                               required>
+
+                    </div>
+
+
+                    <div class="information-box">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p>
+                            CuraSync automatically recommends
+                            which department you should consult first
+                            based on availability and estimated timing.
+
+                            Your selection order does not determine
+                            your consultation order.
+                        </p>
+
+                    </div>
+
+
+                    <button type="submit"
+                            id="generatePlanButton"
+                            class="primary-button">
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Generate Smart Token Plan
+
+                    </button>
+
+
+                    <div id="bookingError"
+                         class="error-message"
+                         role="alert"
+                         hidden>
+                    </div>
+
+                </section>
+
+            </form>
+
+
+            <!-- RIGHT SIDE SUMMARY PANEL -->
+
+            <aside class="summary-panel">
+
+
+                <!-- INITIAL INFORMATION -->
+
+                <section id="emptyPlan"
+                         class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fa-solid fa-route"></i>
+
+                    </div>
+
+                    <h2>Smart Token Synchronization</h2>
+
+                    <p>
+                        Select two departments to generate
+                        your personalized consultation plan.
+                    </p>
+
+                    <div class="benefit-list">
+
+                        <div>
+
+                            <i class="fa-solid fa-check-circle"></i>
+
+                            Automatic token allocation
+
+                        </div>
+
+                        <div>
+
+                            <i class="fa-solid fa-check-circle"></i>
+
+                            Reduced estimated waiting gaps
+
+                        </div>
+
+                        <div>
+
+                            <i class="fa-solid fa-check-circle"></i>
+
+                            Non-overlapping planned consultations
+
+                        </div>
+
+                        <div>
+
+                            <i class="fa-solid fa-check-circle"></i>
+
+                            Physical transition buffer
+
+                        </div>
+
+                        <div>
+
+                            <i class="fa-solid fa-check-circle"></i>
+
+                            Two digital tokens in one visit
+
+                        </div>
+
+                        <div>
+
+                            <i class="fa-solid fa-check-circle"></i>
+
+                            Initial consultation estimates
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- GENERATED TOKEN PLAN -->
+
+                <section id="planResult"
+                         class="summary-card"
+                         aria-live="polite"
+                         hidden>
+
+                    <div class="plan-heading">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        <h2>Synchronized Token Plan</h2>
+
+                    </div>
+
+                    <p id="planDate"
+                       class="plan-date">
+                    </p>
+
+
+                    <!-- FIRST RECOMMENDED CONSULTATION -->
+
+                    <div class="timeline-card">
+
+                        <div class="timeline-number">1</div>
+
+                        <div class="timeline-content">
+
+                            <span class="visit-label">
+
+                                FIRST CONSULTATION
+
+                            </span>
+
+                            <h3 id="firstDepartment"></h3>
+
+                            <p id="firstDoctor"></p>
+
+                            <p>Initial estimated consultation</p>
+
+                            <div class="appointment-time">
+
+                                <i class="fa-regular fa-clock"></i>
+
+                                <span id="firstTime"></span>
+
+                            </div>
+
+                            <p>
+
+                                Estimated completion:
+
+                                <strong id="firstCompletion">
+                                    --
+                                </strong>
+
+                            </p>
+
+                            <span id="firstMode"
+                                  class="mode-badge">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ESTIMATED TRANSITION GAP -->
+
+                    <div class="transition-gap">
+
+                        <i class="fa-solid fa-arrow-down"></i>
+
+                        <span id="gapTime"></span>
+
+                    </div>
+
+
+                    <!-- SECOND RECOMMENDED CONSULTATION -->
+
+                    <div class="timeline-card">
+
+                        <div class="timeline-number">2</div>
+
+                        <div class="timeline-content">
+
+                            <span class="visit-label">
+
+                                SECOND CONSULTATION
+
+                            </span>
+
+                            <h3 id="secondDepartment"></h3>
+
+                            <p id="secondDoctor"></p>
+
+                            <p>Initial estimated consultation</p>
+
+                            <div class="appointment-time">
+
+                                <i class="fa-regular fa-clock"></i>
+
+                                <span id="secondTime"></span>
+
+                            </div>
+
+                            <p>
+
+                                Estimated completion:
+
+                                <strong id="secondCompletion">
+                                    --
+                                </strong>
+
+                            </p>
+
+                            <span id="secondMode"
+                                  class="mode-badge">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PLAN STATISTICS -->
+
+                    <div class="plan-statistics">
+
+                        <div class="stat-row"
+                             id="arrivalRow">
+
+                            <span>Recommended Hospital Arrival</span>
+
+                            <strong id="arrivalTime"></strong>
+
+                        </div>
+
+
+                        <div class="stat-row">
+
+                            <span>Estimated Completion</span>
+
+                            <strong id="completionTime"></strong>
+
+                        </div>
+
+
+                        <div class="stat-row">
+
+                            <span>Estimated Consultation Gap</span>
+
+                            <strong id="waitingGap"></strong>
+
+                        </div>
+
+
+                        <div class="stat-row total-duration">
+
+                            <span>Estimated Consultation Span</span>
+
+                            <strong id="totalDuration"></strong>
+
+                        </div>
+
+
+                        <div class="stat-row">
+
+                            <span>Estimate Type</span>
+
+                            <strong id="estimateType">
+                                Preliminary
+                            </strong>
+
+                        </div>
+
+
+                        <div class="stat-row">
+
+                            <span>Queue Status</span>
+
+                            <strong id="queueStatus">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ESTIMATION NOTICE -->
+
+                    <div class="plan-notice">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <div>
+
+                            <p id="estimateMessage">
+
+                                These are preliminary estimates,
+                                not fixed consultation timings.
+
+                            </p>
+
+                            <p>
+                                Both digital tokens will be generated
+                                only after successful confirmation.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONFIRMATION BUTTON -->
+
+                    <button type="button"
+                            id="confirmPlanButton"
+                            class="primary-button"
+                            disabled>
+
+                        <i class="fa-solid fa-ticket"></i>
+
+                        Confirm &amp; Generate Both Tokens
+
+                    </button>
+
+
+                    <button type="button"
+                            id="changePlanButton"
+                            class="secondary-button">
+
+                        Change Booking Details
+
+                    </button>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="page-footer">
+
+        <p>
+
+            &copy; {% now "Y" %} CuraSync.
+            Smarter Healthcare, Better Experience.
+
+        </p>
+
+    </footer>
+
+
+    <script src="{% static 'js/multi_department.js' %}?v=2"></script>
+
+</body>
+
+</html>

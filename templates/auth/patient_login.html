@@ -1,0 +1,290 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Login | CuraSync</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/auth.css' %}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<main class="auth-container">
+
+    <!-- LEFT BANNER -->
+
+    <section class="auth-banner">
+
+        <a href="{% url 'home' %}" class="brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            CuraSync
+        </a>
+
+        <div class="banner-content">
+
+            <span class="banner-label">
+                SMART PATIENT PORTAL
+            </span>
+
+            <h1>Your health.<br>Your time.</h1>
+
+            <p>
+                Access quality healthcare without
+                unnecessary waiting.
+            </p>
+
+            <div class="benefits">
+
+                <div class="benefit">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    Easy appointment booking
+                </div>
+
+                <div class="benefit">
+                    <i class="fa-regular fa-clock"></i>
+                    Real-time queue tracking
+                </div>
+
+                <div class="benefit">
+                    <i class="fa-solid fa-video"></i>
+                    Online doctor consultations
+                </div>
+
+                <div class="benefit">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Secure patient portal
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="banner-footer">
+            &copy; {% now "Y" %} CuraSync
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SECTION -->
+
+    <section class="auth-main">
+
+        <a href="{% url 'home' %}" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to homepage
+        </a>
+
+        <div class="auth-card">
+
+            <!-- MOBILE NUMBER SECTION -->
+
+            <div id="phoneSection">
+
+                <div class="auth-icon">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+
+                <h2>Welcome to CuraSync!</h2>
+
+                <p class="subtitle">
+                    Enter your mobile number to continue
+                    to your patient account.
+                </p>
+
+                <form id="phoneForm" method="post">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Mobile number
+                        </label>
+
+                        <div class="phone-input">
+
+                            <span class="country-code">
+                                +91
+                            </span>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter mobile number"
+                                maxlength="10"
+                                pattern="[6-9][0-9]{9}"
+                                inputmode="numeric"
+                                autocomplete="tel-national"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <p id="phoneError"
+                       class="error-message"
+                       role="alert"></p>
+
+                    <button
+                        type="submit"
+                        id="sendOtpButton"
+                        class="auth-button">
+
+                        Send OTP
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <p class="register-note">
+                    New to CuraSync? Complete your registration
+                    after mobile number verification.
+                </p>
+
+            </div>
+
+
+            <!-- OTP VERIFICATION SECTION -->
+
+            <div id="otpSection" hidden>
+
+                <button
+                    type="button"
+                    id="changePhoneButton"
+                    class="change-phone">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Change mobile number
+
+                </button>
+
+                <div class="auth-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h2>Verify your mobile number</h2>
+
+                <p class="subtitle">
+                    Enter the six-digit verification code for
+                    <strong id="displayPhone"></strong>.
+                </p>
+
+                <form id="otpForm" method="post">
+
+                    {% csrf_token %}
+
+                    <div class="form-group">
+
+                        <label for="otp1">
+                            Verification code
+                        </label>
+
+                        <div class="otp-inputs">
+
+                            <input type="text" id="otp1"
+                                   maxlength="1" inputmode="numeric"
+                                   autocomplete="one-time-code"
+                                   aria-label="OTP digit 1" required>
+
+                            <input type="text"
+                                   maxlength="1" inputmode="numeric"
+                                   aria-label="OTP digit 2" required>
+
+                            <input type="text"
+                                   maxlength="1" inputmode="numeric"
+                                   aria-label="OTP digit 3" required>
+
+                            <input type="text"
+                                   maxlength="1" inputmode="numeric"
+                                   aria-label="OTP digit 4" required>
+
+                            <input type="text"
+                                   maxlength="1" inputmode="numeric"
+                                   aria-label="OTP digit 5" required>
+
+                            <input type="text"
+                                   maxlength="1" inputmode="numeric"
+                                   aria-label="OTP digit 6" required>
+
+                        </div>
+
+                    </div>
+
+                    <p id="otpError"
+                       class="error-message"
+                       role="alert"></p>
+
+                    <p id="otpSuccess"
+                       class="success-message"
+                       role="status"></p>
+
+                    <button
+                        type="submit"
+                        id="verifyOtpButton"
+                        class="auth-button">
+
+                        Verify & Continue
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <div class="resend-section">
+
+                    Didn't receive the code?
+
+                    <button
+                        type="button"
+                        id="resendOtpButton"
+                        class="resend-button"
+                        disabled>
+
+                        Resend OTP
+
+                    </button>
+
+                    <p id="resendTimer"></p>
+
+                </div>
+
+                <p class="register-note">
+                    Verification code expires in 5 minutes.
+                </p>
+
+            </div>
+
+
+            <!-- SECURITY NOTE -->
+
+            <div class="security-note">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Secure patient authentication
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{% static 'js/auth.js' %}"></script>
+
+</body>
+</html>
